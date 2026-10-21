@@ -1,4 +1,8 @@
 # Afterimage
+
+**Created and maintained by [Sergio Rodriguez (SSH-PuR66)](https://github.com/SSH-PuR66).** The experiment harnesses and analysis are mine; the published vulnerabilities, urllib3 code, and upstream fixes retain their original attribution.
+
+[Author’s research method](https://sergrdz.pages.dev/papers/research-methods.html) · [Redirect harness](run_replay.py) · [Chunk-framing study](chunk-lines/README.md)
 ### Read the patch. Rebuild the failure. Test both sides.
 
 A redirect changes the destination while three sensitive headers remain attached. A framing parser accepts input that the next release rejects. Afterimage turns published protocol fixes into small, inspectable before/after experiments.
