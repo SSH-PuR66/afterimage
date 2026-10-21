@@ -1,11 +1,18 @@
-# Afterimage: protocol boundary studies
+# Afterimage
+### Read the patch. Rebuild the failure. Test both sides.
 
-Previously published as CVE Replay. The repository name and presentation changed; the pinned releases, original reporter attribution, fixture paths, and recorded results retain their original identity.
+A redirect changes the destination while three sensitive headers remain attached. A framing parser accepts input that the next release rejects. Afterimage turns published protocol fixes into small, inspectable before/after experiments.
 
-Independent offline studies compare published fixes using exact releases and bounded fixtures. Each study keeps its measured behavior, transport boundary, and attribution explicit.
+I built the harnesses and control cases around pinned, unmodified urllib3 releases. Each result records the package hash, captured behavior, fixture boundary, and upstream attribution.
 
-- **Redirect headers** — CVE-2026-44431, urllib3 2.6.3 / 2.7.0. The original study follows below.
-- **[Chunk Lines](chunk-lines/README.md)** — CVE-2026-97689, pinned urllib3 2.7.0 / 2.8.0, with 32 bounded offline cases. It checks framing-line acceptance and rejection; it does not establish memory exhaustion or application impact.
+| Study | Compared releases | Recorded corpus | Inspect |
+|---|---|---|---|
+| Redirect-header boundary · CVE-2026-44431 | urllib3 2.6.3 / 2.7.0 | 12 cases, including affected behavior and benign controls | [Results](results.json) · [Harness](run_replay.py) |
+| Chunk framing · CVE-2026-97689 | urllib3 2.7.0 / 2.8.0 | 32 bounded offline cases | [Method and results](chunk-lines/README.md) |
+
+**Research type:** independent reproduction of published issues. **Measured boundary:** library argument handling and in-memory framing behavior. Application exploitability and resource exhaustion remain outside these fixture results.
+
+[Open the published study](https://sergrdz.pages.dev/labs/cve-replay/)
 
 ## The redirect header boundary
 
@@ -69,3 +76,4 @@ This validates redirect argument handling. It does not measure end-to-end proxy 
 - [Pinned package URLs, PyPI metadata, and hashes](pinned-releases.json)
 
 The fixture scripts and analysis are original portfolio work. urllib3 is an upstream project distributed under its [MIT license](https://github.com/urllib3/urllib3/blob/2.7.0/LICENSE.txt); its code and release wheels are not redistributed in the portfolio source archive. They are downloaded separately from PyPI and imported unchanged for the experiment.
+
