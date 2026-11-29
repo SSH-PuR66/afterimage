@@ -18,6 +18,18 @@ I built the harnesses and control cases around pinned, unmodified urllib3 releas
 
 [Open the published study](https://sergrdz.pages.dev/labs/cve-replay/)
 
+## Which urllib3 releases contain both fixes?
+
+The upgrade from 2.6.3 to 2.7.0 fixes header forwarding on a proxied redirect. The streaming parser received its separate chunk-line limit in 2.8.0.
+
+| urllib3 release | Redirect headers (CVE-2026-44431) | Chunk framing (CVE-2026-97689) |
+|---|---|---|
+| 2.6.3 | Affected | Affected |
+| 2.7.0 | Fixed | Affected |
+| 2.8.0 | Fixed | Fixed |
+
+The table follows the version ranges in the maintainers' [redirect advisory](https://github.com/urllib3/urllib3/security/advisories/GHSA-qccp-gfcp-xxvc) and [chunk-framing advisory](https://github.com/urllib3/urllib3/security/advisories/GHSA-vxq7-64xx-v4gw). The recorded redirect comparison covers 2.6.3 and 2.7.0. The [chunk-line measurements](chunk-lines/README.md#observations) cover 2.7.0 and 2.8.0.
+
 ## The redirect header boundary
 
 **CVE-2026-44431 · urllib3 2.6.3 → 2.7.0 · reproduced 27 September 2026**
