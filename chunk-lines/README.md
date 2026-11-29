@@ -10,6 +10,8 @@ Each release runs eight fixtures through both `stream()` and `read_chunked()`: a
 
 2.7.0 accepts all of these framing lines. 2.8.0 accepts lines through 65,536 bytes, reads at most 65,537, and rejects larger size lines before any body read. Oversized trailers fail after a body byte has already been yielded. Both releases accept the body larger than the line cap, showing that this guard concerns framing rather than total body size.
 
+The [advisory's remediation paragraph](https://github.com/urllib3/urllib3/security/advisories/GHSA-vxq7-64xx-v4gw#remediation) gives 66,536 bytes. The [constant in the 2.8.0 source](https://github.com/urllib3/urllib3/blob/b1d30ab61fe0db8f11092805e8c5ac43e091064a/src/urllib3/response.py#L57-L61) is `2**16`, or 65,536 bytes including the line ending. The recorded cases accept 65,536 and reject 65,537.
+
 `results.json` contains per-case outcomes, read sizes, body lengths and digests, close state, package identity, environment, and source hashes. It records 32 passes and zero case-time network attempts. urllib3's import-time IPv6 probe is blocked by the audit guard and recorded separately.
 
 ## Reproduce
@@ -29,7 +31,7 @@ Fixtures use counted `BytesIO` files and `http.client.HTTPResponse`; the urllib3
 
 ## Scope and attribution
 
-This verifies the framing cap, accepted boundary, rejection order, trailer behavior, and ordinary response controls. It does not demonstrate memory exhaustion, network read-ahead, TLS behavior, the requests wrapper, decompression, application exploitability, a new discovery, or a CVE assignment. The advisory's remediation paragraph currently says 66,536; its impact section, fixed implementation, and these bounded checks use 65,536.
+This verifies the framing cap, accepted boundary, rejection order, trailer behavior, and ordinary response controls. It does not demonstrate memory exhaustion, network read-ahead, TLS behavior, the requests wrapper, decompression, application exploitability, a new discovery, or a CVE assignment.
 
 Sergio Rodriguez's contribution is AI-assisted independent regression, source-history comparison, evidence recording, and presentation. Upstream discovery and remediation credit remain with the named maintainers. The earlier documentation-only review is superseded by the narrow local evidence here; broader application impact remains untested.
 
